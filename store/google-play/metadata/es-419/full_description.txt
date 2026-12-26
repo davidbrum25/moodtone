@@ -1,0 +1,40 @@
+Moodtone es un estudio de paletas de color pensado para diseñadores gráficos, directores de arte, equipos de UI/UX y desarrolladores frontend. Creado por BRUSAN con precisión perceptual, funciona 100% offline, sin cuentas, sin anuncios y completamente gratis.
+
+Diseñá, capturá, auditá y exportá sistemas de color completos desde tu teléfono, plegable o tablet con la misma exactitud matemática de un estudio profesional.
+
+9 MODOS DE ARMONÍA + PRECISIÓN OKLCH / OKLAB
+• Generá paletas equilibradas con 9 armonías: Matices (Shades), Tonos (Tones), Análoga, Complementaria, Complementaria dividida, Triádica, Tetrádica, Monocromática y Tintes y sombras.
+• Ajustá cada muestra con precisión perceptual en OKLCH y OKLab, además de HEX, RGB, HSL y CMYK.
+• Bloqueá tus colores clave, fijá el color base, reordená swatches, insertá puntos medios OKLab y deshacé/rehacé hasta 50 pasos.
+• Explorá la escala tonal perceptual de 9 pasos de cada color para definir jerarquías, estados hover y superficies.
+
+CÁMARA EN VIVO Y EXTRACCIÓN DESDE FOTOS
+• Usá el cuentagotas de cámara en tiempo real para muestrear paletas del mundo físico con feedback háptico.
+• Sacá una foto desde la app o elegí/compartí una imagen desde tu galería para extraer paletas armónicas con modo Equilibrada o Moodinfinite clásica.
+• Arrastrá cada pin sobre la foto con lupa de precisión para afinar la muestra al píxel.
+• Todo el procesamiento de cámara e imágenes ocurre en tu dispositivo: ninguna foto sale de tu teléfono.
+
+ACCESIBILIDAD REAL: WCAG 2.1 + APCA Lc
+• Revisá la matriz completa de contraste de cada par texto/fondo y contra superficies oscuras y claras.
+• Validá niveles AA y AAA con WCAG 2.1 y legibilidad perceptual con puntuación APCA Lc.
+• Probá tus combinaciones en una vista tipográfica editorial y en componentes reales de interfaz con rotación automática de roles.
+
+SIMULADOR DE DALTONISMO VIÉNOT
+• Compará tu paleta original frente a simulaciones científicas de Protanopía, Deuteranopía, Tritanopía y Acromatopsia mediante matrices Viénot.
+• Detectá automáticamente pares difíciles de distinguir antes de llevar el sistema a producción.
+
+EXPORTACIÓN PROFESIONAL Y PUENTE MOODINFINITE
+• Exportá localmente en PNG (Lámina Editorial 1920×1080 y tira simple), SVG vectorial, Adobe Swatch Exchange (.ase para Illustrator, Photoshop, InDesign y Krita), CSS :root, Tailwind v4 (@theme), W3C Design Tokens (.json), SCSS y constantes Dart/Flutter.
+• Enviá o importá paletas directo con Moodinfinite (brusan.ar/moodinfinite/), archivos .moodtone.json o enlaces profundos.
+
+HECHA PARA ANDROID
+• Widget de pantalla de inicio para consultar tu paleta activa y copiar cualquier código HEX con un solo toque.
+• Destino de Compartir (Share Target): enviá fotos, listas HEX, CSS o archivos JSON directo a Moodtone desde cualquier app.
+• Interfaz adaptable de doble panel optimizada para pantallas plegables y tablets.
+• Tema editorial oscuro Arena & Silicio (#121110) con alto contraste y soporte bilingüe español / inglés.
+
+PRIVACIDAD Y TRANSPARENCIA
+• 100% gratis: sin suscripciones, sin compras integradas y sin publicidad.
+• Cero seguimiento, cero analytics y cero recopilación de datos personales.
+• Política de privacidad: https://brusan.ar/moodtone/privacy/
+• Soporte: info.brusan@gmail.com

@@ -1,0 +1,7 @@
+Moodtone 1.0.0 para Android:
+• 9 modos de armonía con precisión perceptual OKLCH / OKLab.
+• Cámara en vivo y extracción desde fotos con pins y lupa.
+• Matriz de contraste WCAG 2.1 + APCA Lc y simulador de daltonismo Viénot.
+• Escala tonal de 9 pasos, widget de inicio y soporte para plegables y tablets.
+• Exportación PNG, SVG, .ase, CSS, Tailwind v4, W3C JSON, SCSS, Flutter y Moodinfinite.
+• 100% gratis, offline, sin anuncios ni seguimiento.

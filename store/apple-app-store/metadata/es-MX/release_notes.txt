@@ -1,0 +1,7 @@
+Lanzamiento inicial 1.0.0 de Moodtone para iPhone e iPad:
+• 9 modos de armonía con precisión perceptual OKLCH / OKLab.
+• Cuentagotas de cámara en vivo y extracción desde fotos con pins y lupa.
+• Matriz de contraste WCAG 2.1 + APCA Lc y simulador de daltonismo Viénot.
+• Escala tonal de 9 pasos y vista de doble panel en iPad.
+• Exportación PNG, SVG, .ase, CSS, Tailwind v4, W3C JSON, SCSS, Flutter y puente Moodinfinite.
+• 100% gratis, offline, sin anuncios ni seguimiento.

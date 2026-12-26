@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Privacy Policy · Política de Privacidad · Moodtone · BRUSAN</title>
+  <meta name="description" content="Privacy Policy for Moodtone (ar.brusan.moodtone) by David Brum / BRUSAN. 100% free, zero ads, zero tracking, zero accounts, and 100% on-device color processing.">
+  <meta name="author" content="David Brum / BRUSAN">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#121110">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://brusan.ar/moodtone/privacy/">
+  <link rel="icon" href="../assets/branding/moodtone_favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #121110;
+      --surface: #1E1B17;
+      --surface-alt: #24201B;
+      --text: #F4F1EA;
+      --text-muted: rgba(244, 241, 234, 0.78);
+      --text-dim: rgba(244, 241, 234, 0.64);
+      --gold: #D4A359;
+      --gold-soft: rgba(212, 163, 89, 0.14);
+      --cobalt: #2589BD;
+      --cobalt-soft: rgba(37, 137, 189, 0.16);
+      --cobalt-text: #74BEE5;
+      --hairline: rgba(244, 241, 234, 0.12);
+      --hairline-strong: rgba(244, 241, 234, 0.24);
+      --border-gold: rgba(212, 163, 89, 0.45);
+      --border-cobalt: rgba(37, 137, 189, 0.50);
+      --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --pill: 9999px;
+      --max: 58rem;
+      --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(244, 241, 234, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 241, 234, 0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 50;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--pill);
+      background: var(--gold);
+      color: var(--bg);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+
+    .skip-link:not(:focus-visible, :active) {
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      white-space: nowrap;
+    }
+
+    :where(a, summary, [tabindex="0"]):focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      border-block-end: 1px solid var(--hairline);
+      background: rgba(18, 17, 16, 0.94);
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding: 0.9rem var(--gutter);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      min-block-size: 2.5rem;
+    }
+
+    .brand-sub {
+      color: var(--text-dim);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 2.25rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--pill);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    .pill-link:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--text);
+    }
+
+    .pill-link--accent {
+      border-color: var(--border-gold);
+      background: var(--gold-soft);
+    }
+
+    main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: var(--max);
+      margin-inline: auto;
+      padding: clamp(2rem, 1.5rem + 3vw, 4rem) var(--gutter) 4.5rem;
+    }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 0;
+      padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cobalt-text);
+    }
+
+    .eyebrow-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: var(--pill);
+      background: var(--gold);
+      flex: 0 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 1.4rem + 1.8vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+
+    .doc-meta {
+      margin: 0.9rem 0 0;
+      color: var(--text-dim);
+      font-size: 0.92rem;
+    }
+
+    .swatch-rule {
+      margin: 1.75rem 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 6px;
+      border: 1px solid var(--hairline);
+    }
+
+    .swatch-rule span:nth-child(1) { background: #121110; }
+    .swatch-rule span:nth-child(2) { background: #24201B; }
+    .swatch-rule span:nth-child(3) { background: #D4A359; }
+    .swatch-rule span:nth-child(4) { background: #2589BD; }
+    .swatch-rule span:nth-child(5) { background: #F4F1EA; }
+
+    .summary-grid {
+      margin: 0 0 2.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 0;
+      border: 1px solid var(--hairline);
+      background: var(--surface-alt);
+    }
+
+    .summary-cell {
+      padding: 1rem 1.1rem;
+      border-inline-end: 1px solid var(--hairline);
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .summary-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-block-end: 0.25rem;
+    }
+
+    .summary-value {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lang-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 2rem;
+    }
+
+    .policy-section {
+      padding-block: 1.75rem;
+      border-block-start: 1px solid var(--hairline);
+    }
+
+    .policy-section h2 {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .lang-tag {
+      display: inline-block;
+      margin-inline-end: 0.55rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--pill);
+      border: 1px solid var(--border-cobalt);
+      background: var(--cobalt-soft);
+      color: var(--cobalt-text);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      vertical-align: middle;
+      text-transform: uppercase;
+    }
+
+    .policy-section h3 {
+      margin: 1.5rem 0 0.55rem;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+      color: var(--text-muted);
+    }
+
+    p:last-child {
+      margin-block-end: 0;
+    }
+
+    ul {
+      margin: 0.45rem 0 1rem;
+      padding-inline-start: 1.25rem;
+      color: var(--text-muted);
+    }
+
+    li {
+      margin-block-end: 0.5rem;
+    }
+
+    strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      padding: 0.1rem 0.35rem;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      color: var(--text);
+    }
+
+    .table-wrap {
+      margin: 1rem 0 0.5rem;
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 34rem;
+      font-size: 0.9rem;
+    }
+
+    caption {
+      text-align: start;
+      padding: 0.7rem 0.9rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      border-block-end: 1px solid var(--hairline);
+      background: var(--surface-alt);
+    }
+
+    th, td {
+      padding: 0.75rem 0.9rem;
+      text-align: start;
+      vertical-align: top;
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    thead th {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--surface-alt);
+    }
+
+    tbody th {
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      color: var(--text-muted);
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    .callout {
+      margin: 1.25rem 0 0;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--border-gold);
+      border-inline-start: 4px solid var(--gold);
+      background: var(--surface-alt);
+    }
+
+    .callout p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .site-footer {
+      border-block-start: 1px solid var(--hairline);
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding: 1.5rem var(--gutter);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+    }
+
+    @media (pointer: coarse) {
+      .pill-link {
+        min-block-size: 2.75rem;
+        padding-inline: 1.1rem;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .doc-card,
+      .summary-grid,
+      .table-wrap,
+      .callout,
+      .pill-link {
+        border-color: CanvasText;
+      }
+      .eyebrow-dot {
+        background: Highlight;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to privacy policy</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none" aria-hidden="true">
+          <rect x="3" y="4" width="7" height="32" fill="#F4F1EA"/>
+          <rect x="12.5" y="4" width="7" height="24" fill="#D4A359"/>
+          <rect x="12.5" y="30.5" width="7" height="5.5" fill="#24201B"/>
+          <rect x="22" y="4" width="7" height="17" fill="#2589BD"/>
+          <rect x="22" y="23.5" width="7" height="12.5" fill="#F4F1EA"/>
+          <rect x="31.5" y="4" width="5.5" height="32" fill="#24201B"/>
+          <rect x="31.5" y="13" width="5.5" height="14" fill="#D4A359"/>
+        </svg>
+        <span>Moodtone <span class="brand-sub">· BRUSAN</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="pill-link pill-link--accent" href="../">Moodtone Studio</a></li>
+          <li><a class="pill-link" href="https://brusan.ar/">brusan.ar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <article class="doc-card">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>PRIVACY POLICY · POLÍTICA DE PRIVACIDAD</span></p>
+      <h1>Moodtone (<code>ar.brusan.moodtone</code>)</h1>
+      <p class="doc-meta">Last updated / Última actualización: December 26, 2026 · Version 1.0.0 · Developer: David Brum / BRUSAN</p>
+
+      <div class="swatch-rule" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <dl class="summary-grid">
+        <div class="summary-cell">
+          <dt class="summary-label">App Model / Modelo</dt>
+          <dd class="summary-value">100% free · No ads · No IAP</dd>
+        </div>
+        <div class="summary-cell">
+          <dt class="summary-label">Data Collected / Datos</dt>
+          <dd class="summary-value">Zero personal data collected</dd>
+        </div>
+        <div class="summary-cell">
+          <dt class="summary-label">Camera &amp; Photos / Fotos</dt>
+          <dd class="summary-value">100% local on-device only</dd>
+        </div>
+        <div class="summary-cell">
+          <dt class="summary-label">Accounts &amp; Analytics</dt>
+          <dd class="summary-value">None · Zero tracking SDKs</dd>
+        </div>
+      </dl>
+
+      <nav class="lang-jump" aria-label="Language sections">
+        <a class="pill-link" href="#english">English (EN)</a>
+        <a class="pill-link" href="#espanol" lang="es">Español (ES)</a>
+        <a class="pill-link" href="#permissions">Permissions / Permisos</a>
+        <a class="pill-link" href="#contact">Contact / Contacto</a>
+      </nav>
+
+      <section id="english" class="policy-section" lang="en" aria-labelledby="en-heading">
+        <h2 id="en-heading"><span class="lang-tag">EN</span>Privacy Policy</h2>
+        <p><strong>Moodtone</strong> (<code>ar.brusan.moodtone</code>), built and published by <strong>David Brum / BRUSAN</strong> for Android, iOS, and the web (<a href="https://brusan.ar/moodtone/">brusan.ar/moodtone/</a>), is a 100% free color palette studio. Privacy is architectural: all palette generation, color math, contrast auditing, image quantization, and live camera sampling happen entirely on your device.</p>
+
+        <h3>1. Zero Personal Data Collection</h3>
+        <ul>
+          <li><strong>No data collection or sharing:</strong> Moodtone does not collect, transmit, store on remote servers, sell, or share personal information, device identifiers, advertising IDs, location data, or crash telemetry.</li>
+          <li><strong>No ads, no analytics, no accounts:</strong> The app is free with zero advertisements, zero in-app purchases, zero user accounts or sign-in requirements, and zero third-party analytics or tracking SDKs.</li>
+          <li><strong>No cloud uploads:</strong> Your palettes, locked swatches, names, camera frames, and imported photos never leave your device unless you explicitly choose to export or share them.</li>
+        </ul>
+
+        <h3>2. Camera Permission</h3>
+        <p>On Android (<code>CAMERA</code>) and iOS (<code>NSCameraUsageDescription</code>), camera access is requested only when you open the live color eyedropper or shutter capture tool. Camera frames are analyzed strictly in memory on your device to sample HEX/OKLCH colors in real time and optionally extract a palette from a captured frame. No photos or video recordings are ever uploaded, transmitted, or stored on any server.</p>
+
+        <h3>3. Photo Library, Share Target &amp; Exports</h3>
+        <p>When you pick an image from your gallery (<code>NSPhotoLibraryUsageDescription</code> on iOS; system photo picker or <code>ACTION_SEND</code> image share target on Android), Moodtone reads the selected or shared image strictly locally to extract a color palette and place interactive sample pins. On Android, shared images are temporarily copied into the app's private cache directory for decoding and are never uploaded. Exported files (PNG specimen cards, SVG swatch cards, Adobe Swatch Exchange <code>.ase</code> binaries, CSS/Tailwind/W3C/SCSS/Flutter tokens, or <code>.moodtone.json</code> files) are saved or shared (<code>NSPhotoLibraryAddUsageDescription</code> when saving to Photos on iOS) only when you explicitly trigger a save or share action.</p>
+
+        <h3>4. Local Storage &amp; Android Home Screen Widget</h3>
+        <p>Moodtone stores your active palette, saved palette library, display format, haptics preference, and language setting locally on your device using platform storage (<code>SharedPreferences</code> on Android/iOS and <code>localStorage</code> in the web app). On Android, the optional Home Screen Widget reads only the current palette stored locally in private <code>SharedPreferences</code> (<code>moodtone_widget_prefs</code>) so you can view your active swatches and tap any block to copy its HEX code to your device clipboard.</p>
+
+        <h3>5. Optional External Links</h3>
+        <p>Only if you explicitly tap an external bridge or share action—such as opening a palette in <a href="https://brusan.ar/moodinfinite/">brusan.ar/moodinfinite/</a> or creating a share link for <a href="https://brusan.ar/moodtone/">brusan.ar/moodtone/</a>—your system browser opens that URL. Those links encode the palette data directly inside the URL query or fragment (<code>?importMoodtone=</code> or <code>#palette=</code>) so no server database is required. Your device never opens these links automatically.</p>
+
+        <h3>6. Children's Privacy</h3>
+        <p>Moodtone is suitable for all ages and collects no personal information from anyone, including children under 13 (or the equivalent minimum age in your jurisdiction).</p>
+
+        <h3>7. Changes to This Policy</h3>
+        <p>If future versions of Moodtone introduce features that affect how data is handled, this policy will be updated before those features are released, and the revision date and version number at the top of this page will change accordingly.</p>
+      </section>
+
+      <section id="espanol" class="policy-section" lang="es" aria-labelledby="es-heading">
+        <h2 id="es-heading"><span class="lang-tag">ES</span>Política de Privacidad</h2>
+        <p><strong>Moodtone</strong> (<code>ar.brusan.moodtone</code>), desarrollado y publicado por <strong>David Brum / BRUSAN</strong> para Android, iOS y web (<a href="https://brusan.ar/moodtone/">brusan.ar/moodtone/</a>), es un estudio de paletas de color 100% gratuito. La privacidad forma parte de su arquitectura: la generación de armonías, la matemática de color, las auditorías de contraste, la extracción desde fotos y el cuentagotas de cámara ocurren íntegramente en tu dispositivo.</p>
+
+        <h3>1. Cero recopilación de datos personales</h3>
+        <ul>
+          <li><strong>Sin recopilación ni cesión de datos:</strong> Moodtone no recopila, envía, almacena en servidores remotos, vende ni comparte datos personales, identificadores del dispositivo, ID de publicidad, ubicación ni telemetría de fallos.</li>
+          <li><strong>Sin anuncios, sin analítica y sin cuentas:</strong> La app es gratuita, no muestra publicidad, no incluye compras integradas, no pide crear cuentas ni iniciar sesión y no integra SDKs de seguimiento ni analítica de terceros.</li>
+          <li><strong>Sin subidas a la nube:</strong> Tus paletas, colores fijados, nombres, cuadros de cámara y fotos importadas nunca salen de tu dispositivo salvo cuando vos elegís exportarlos o compartirlos.</li>
+        </ul>
+
+        <h3>2. Permiso de cámara</h3>
+        <p>En Android (<code>CAMERA</code>) e iOS (<code>NSCameraUsageDescription</code>), la cámara se solicita únicamente cuando abrís el cuentagotas en vivo o la captura de foto. Los cuadros de cámara se analizan estrictamente en la memoria local de tu equipo para muestrear colores HEX/OKLCH en tiempo real y, si querés, extraer una paleta de una toma. Ninguna foto ni video se sube, se transmite ni se guarda en servidores externos.</p>
+
+        <h3>3. Biblioteca de fotos, Share Target y exportaciones</h3>
+        <p>Cuando elegís una imagen de tu galería (<code>NSPhotoLibraryUsageDescription</code> en iOS; selector del sistema o destino para compartir <code>ACTION_SEND</code> en Android), Moodtone lee la imagen exclusivamente de forma local para extraer la paleta y ubicar pines de muestreo. En Android, las imágenes compartidas hacia la app se copian temporalmente al caché privado de la app para decodificarlas y nunca se suben. Los archivos exportados (láminas PNG, tarjetas SVG, archivos <code>.ase</code> de Adobe Swatch Exchange, tokens CSS/Tailwind/W3C/SCSS/Flutter o <code>.moodtone.json</code>) solo se guardan o comparten (<code>NSPhotoLibraryAddUsageDescription</code> al guardar en Fotos en iOS) cuando vos iniciás esa acción de forma explícita.</p>
+
+        <h3>4. Almacenamiento local y widget de inicio en Android</h3>
+        <p>Moodtone guarda tu paleta activa, tu biblioteca local, el formato de visualización, la preferencia háptica y el idioma en tu dispositivo mediante almacenamiento local (<code>SharedPreferences</code> en Android/iOS y <code>localStorage</code> en la versión web). En Android, el widget opcional de pantalla de inicio lee únicamente la paleta actual almacenada en <code>SharedPreferences</code> privadas (<code>moodtone_widget_prefs</code>) para mostrarte tus colores activos y copiar cada código HEX al portapapeles cuando tocás un bloque.</p>
+
+        <h3>5. Enlaces externos opcionales</h3>
+        <p>Solo si vos tocás explícitamente una acción de puente o enlace para compartir —como abrir tu paleta en <a href="https://brusan.ar/moodinfinite/">brusan.ar/moodinfinite/</a> o compartir un enlace hacia <a href="https://brusan.ar/moodtone/">brusan.ar/moodtone/</a>— el navegador del sistema abre esa URL. Esos enlaces codifican los parámetros de la paleta dentro de la propia URL (<code>?importMoodtone=</code> o <code>#palette=</code>) para no depender de bases de datos en la nube. La app nunca abre estos enlaces de forma automática.</p>
+
+        <h3>6. Privacidad de menores</h3>
+        <p>Moodtone es apta para todas las edades y no recopila información personal de ningún usuario, incluidos menores de 13 años (o la edad mínima equivalente según tu jurisdicción).</p>
+
+        <h3>7. Cambios en esta política</h3>
+        <p>Si futuras versiones incorporan funciones que modifiquen el tratamiento de datos, actualizaremos esta política antes de publicarlas e indicaremos la nueva fecha y número de versión en el encabezado de esta página.</p>
+      </section>
+
+      <section id="permissions" class="policy-section" aria-labelledby="perm-heading">
+        <h2 id="perm-heading">Android &amp; iOS Permissions Summary / Resumen de permisos</h2>
+        <div class="table-wrap" role="region" aria-labelledby="perm-caption" tabindex="0">
+          <table>
+            <caption id="perm-caption">Platform permissions requested by Moodtone (ar.brusan.moodtone)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Platform</th>
+                <th scope="col">Permission / API</th>
+                <th scope="col">Purpose (EN / ES)</th>
+                <th scope="col">Leaves device?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Android &amp; iOS</th>
+                <td><code>CAMERA</code> / <code>NSCameraUsageDescription</code></td>
+                <td>Live on-device eyedropper and optional shutter capture. / Cuentagotas en vivo y captura local opcional.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <th scope="row">Android</th>
+                <td><code>ACTION_SEND</code> (<code>image/*</code>, <code>text/plain</code>)</td>
+                <td>Receive shared images or palette text from other apps locally. / Recibir imágenes o paletas compartidas localmente.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <th scope="row">iOS</th>
+                <td><code>NSPhotoLibraryUsageDescription</code></td>
+                <td>Read a user-selected photo locally to extract colors. / Leer una foto elegida localmente para extraer colores.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <th scope="row">iOS</th>
+                <td><code>NSPhotoLibraryAddUsageDescription</code></td>
+                <td>Save exported PNG palette cards only when requested. / Guardar tarjetas PNG exportadas solo si lo elegís.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <th scope="row">Android</th>
+                <td><code>VIBRATE</code></td>
+                <td>Subtle optional haptic feedback when locking or copying swatches. / Vibración háptica opcional al fijar o copiar colores.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <th scope="row">Android &amp; iOS</th>
+                <td><code>SharedPreferences</code> / Home Widget</td>
+                <td>Store saved palettes, language, and active widget swatches locally. / Guardar paletas, idioma y colores del widget localmente.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <th scope="row">Android &amp; iOS</th>
+                <td><code>ACTION_VIEW</code> / Universal Links</td>
+                <td>Open <code>moodtone://</code> or <code>https://brusan.ar/moodtone/*</code> links and <code>.moodtone.json</code> files locally.</td>
+                <td>Only on explicit user tap</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <p><strong>Google Play Data Safety &amp; Apple App Privacy:</strong> Data collected: <strong>None</strong> · Data shared with third parties: <strong>None</strong> · Tracking: <strong>Disabled</strong>.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="policy-section" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact / Contacto</h2>
+        <p>For privacy questions, support, or feedback about Moodtone (<code>ar.brusan.moodtone</code>), contact the developer:</p>
+        <ul>
+          <li><strong>Developer / Desarrollador:</strong> David Brum / BRUSAN</li>
+          <li><strong>Email / Correo:</strong> <a href="mailto:info.brusan@gmail.com">info.brusan@gmail.com</a></li>
+          <li><strong>Moodtone Studio:</strong> <a href="../">https://brusan.ar/moodtone/</a></li>
+          <li><strong>Studio Website:</strong> <a href="https://brusan.ar/">https://brusan.ar/</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 David Brum / BRUSAN · Moodtone v1.0.0</span>
+      <div class="footer-links">
+        <a href="../">Moodtone Studio</a>
+        <a href="https://brusan.ar/">brusan.ar</a>
+        <a href="mailto:info.brusan@gmail.com">info.brusan@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

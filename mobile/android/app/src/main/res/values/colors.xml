@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#121110</color>
+    <color name="arena_bg">#121110</color>
+    <color name="arena_surface">#24201B</color>
+    <color name="arena_gold">#D4A359</color>
+    <color name="arena_smoke">#F4F1EA</color>
+    <color name="arena_cobalt">#2589BD</color>
+    <color name="arena_hairline">#2E2A24</color>
+</resources>

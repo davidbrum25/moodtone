@@ -1,0 +1,1 @@
+armonía,cámara,lupa,daltonismo,diseño,ui,ux,tailwind,css,ase,svg,hex,rgb,hsl,cmyk,oklab,tokens

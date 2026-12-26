@@ -1,0 +1,4 @@
+CFBundleDisplayName = "Moodtone";
+NSCameraUsageDescription = "Moodtone uses the camera to sample real-world colors and build palettes locally on your device. No images or video leave your device.";
+NSPhotoLibraryUsageDescription = "Moodtone accesses your photo library only when you select an image to extract a color palette locally on your device.";
+NSPhotoLibraryAddUsageDescription = "Moodtone saves exported palette specimen images to your photo library when you choose to save them.";

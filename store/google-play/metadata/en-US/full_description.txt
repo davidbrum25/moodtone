@@ -1,0 +1,40 @@
+Moodtone is a precision color palette studio built for graphic designers, art directors, UI/UX teams, and frontend engineers. Crafted by BRUSAN, it runs 100% offline with zero ads, zero tracking, zero subscriptions, and no account required.
+
+Build, capture, audit, and export production-ready color systems from your phone, foldable, or tablet with studio-grade perceptual math.
+
+9 HARMONY MODES + OKLCH / OKLAB PRECISION
+• Generate balanced palettes across 9 harmony modes: Shades, Tones, Analogous, Complementary, Split-Complementary, Triadic, Tetradic, Monochromatic, and Tints & Shades.
+• Fine-tune every swatch with perceptual OKLCH and OKLab controls alongside HEX, RGB, HSL, and CMYK readouts.
+• Lock key colors, set the base swatch, reorder colors, insert OKLab midpoints, and undo/redo up to 50 steps.
+• Inspect a 9-step perceptual tonal ramp for every swatch to build UI surfaces, states, and hierarchy effortlessly.
+
+LIVE CAMERA EYEDROPPER & PHOTO EXTRACTION
+• Sample real-world palettes with the live camera eyedropper and crisp haptic feedback.
+• Snap a photo or pick/share any image from your gallery to extract palettes using Balanced or classic Moodinfinite algorithms.
+• Drag sampling pins directly over the photo with a precision loupe to fine-tune each color to the pixel.
+• All camera and photo processing happens strictly on-device—no image ever leaves your phone.
+
+ACCESSIBILITY AUDIT: WCAG 2.1 + APCA Lc
+• Check the full contrast matrix for every text/background pair plus dark and light surface benchmarks.
+• Verify AA/AAA compliance with WCAG 2.1 alongside perceptual readability scores with APCA Lc.
+• Preview your colors inside an editorial poster and realistic UI components with one-tap role rotation.
+
+VIÉNOT COLOR-BLINDNESS SIMULATOR
+• Compare your original palette side by side against Protanopia, Deuteranopia, Tritanopia, and Achromatopsia using Viénot matrices.
+• Spot colliding color pairs automatically before shipping your design system.
+
+PRO EXPORTS & MOODINFINITE BRIDGE
+• Export locally as PNG (1920×1080 Editorial Specimen and simple strip), vector SVG, Adobe Swatch Exchange (.ase for Illustrator, Photoshop, InDesign, and Krita), CSS :root variables, Tailwind v4 (@theme), W3C Design Tokens (.json), SCSS, and Dart/Flutter constants.
+• Seamlessly exchange palettes with Moodinfinite (brusan.ar/moodinfinite/), .moodtone.json files, and deep links.
+
+DESIGNED FOR ANDROID
+• Home Screen Widget displaying your active palette—tap any swatch to copy its HEX code instantly.
+• Share Target support: send photos, HEX lists, CSS snippets, or JSON files straight into Moodtone from any app.
+• Dual-pane responsive workspace built for foldables and tablets.
+• Arena & Silicio dark studio theme (#121110) with bilingual English / Spanish interface.
+
+PRIVACY & PRICING
+• 100% free: no subscriptions, no in-app purchases, and no ads.
+• Zero tracking, zero analytics SDKs, and zero personal data collection.
+• Privacy Policy: https://brusan.ar/moodtone/privacy/
+• Support: info.brusan@gmail.com

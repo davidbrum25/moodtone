@@ -56,6 +56,12 @@ export async function build() {
   for (const staticFile of ['manifest.webmanifest', '404.html', '_headers']) {
     fs.copyFileSync(path.join(REPO_ROOT, staticFile), path.join(DIST_DIR, staticFile));
   }
+  const privacyDestDir = path.join(DIST_DIR, 'privacy');
+  fs.mkdirSync(privacyDestDir, { recursive: true });
+  fs.copyFileSync(
+    path.join(REPO_ROOT, 'privacy', 'index.html'),
+    path.join(privacyDestDir, 'index.html'),
+  );
 
   const [jsResult, cssResult] = await Promise.all([
     esbuild.build({

@@ -49,3 +49,53 @@ npm test
 
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
+
+## Estructura unificada del repositorio
+
+```text
+moodtone/
+├── index.html, styles.css, js/        # Web PWA (brusan.ar/moodtone/)
+├── privacy/index.html                 # Política de privacidad (brusan.ar/moodtone/privacy/)
+├── scripts/, tests/                   # Build esbuild + tests Node (paridad + CSP/PWA)
+├── mobile/                            # App nativa Flutter Android + iOS (ar.brusan.moodtone)
+│   ├── lib/                           # Motor cromático, puente Moodinfinite, cámara live y UI Arena & Silicio
+│   ├── android/                       # Kotlin, Widget nativo AppWidget, firma release vía key.properties
+│   ├── ios/                           # Swift/UIScene, PrivacyInfo.xcprivacy, Associated Domains
+│   ├── test/                          # Unit tests, paridad JS↔Dart, smoke tests y capturas
+│   └── scripts/setup-signing.sh       # Asistente local para generar keystore fuera de Git
+├── store/                             # Kit de publicación Google Play + Apple App Store
+│   ├── google-play/                   # Metadatos, Data Safety, Content Rating, íconos y capturas
+│   ├── apple-app-store/               # Metadatos, App Privacy, Review Notes, ícono y capturas
+│   ├── scripts/                       # Composición gráfica y validador (validate_store.py)
+│   ├── PLAY_STORE_SIGNING_GUIDE.md
+│   └── PUBLISH_CHECKLIST.md
+└── .github/workflows/mobile-release.yml  # CI/CD: verificación Web+Flutter + builds Android (.aab/.apk) e iOS (.ipa)
+```
+
+## App móvil Flutter (Android + iOS)
+
+- **Identificador:** `ar.brusan.moodtone` · **Versión:** `1.0.0+1` · **100% gratis**, sin anuncios ni tracking.
+- **Capacidades clave:** paridad exacta con el motor de color web y puente Moodinfinite, contraste **WCAG 2.1 + APCA Lc**, simulador CVD, rampa tonal OKLCH, cámara live + extractor por foto con lupa, exportaciones nativas (PNG 1920×1080, SVG, `.ase`, `.moodtone.json`, tokens), y widget nativo de Android.
+- **Firma local Android:** `mobile/android/key.properties` y keystores (`*.jks`, `*.keystore`, `*.p12`, `*.mobileprovision`) están excluidos de Git; usá `mobile/scripts/setup-signing.sh` si clonás el repo en un equipo nuevo.
+
+### Comandos principales (`mobile/`)
+
+```bash
+cd mobile
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+
+# Release Android (firmado si existe mobile/android/key.properties)
+flutter build appbundle --release
+flutter build apk --release
+
+# Release iOS (requiere macOS + Xcode)
+flutter build ios --release --no-codesign
+```
+
+## Kit de publicación y CI/CD
+
+- Validar metadatos y capturas de tiendas: `python3 store/scripts/validate_store.py --require-screenshots`.
+- El workflow [`.github/workflows/mobile-release.yml`](.github/workflows/mobile-release.yml) corre verificación web y Flutter en PRs que toquen `mobile/**`, y genera artefactos Android/iOS en tags `mobile-v*` o `workflow_dispatch` (ver lista de Secrets en la cabecera del YAML).

@@ -51,4 +51,20 @@ test('pwa-build: builds hashed assets, valid manifest, scoped sw.js, strict CSP,
   assert.deepEqual(readPngSize(path.join(distDir, 'assets/icons/icon-maskable-192.png')), { width: 192, height: 192 });
   assert.deepEqual(readPngSize(path.join(distDir, 'assets/icons/icon-maskable-512.png')), { width: 512, height: 512 });
   assert.deepEqual(readPngSize(path.join(distDir, 'assets/icons/apple-touch-icon.png')), { width: 180, height: 180 });
+
+  const privacyPath = path.join(distDir, 'privacy', 'index.html');
+  assert.ok(fs.existsSync(privacyPath), 'dist/privacy/index.html should exist');
+  const privacyHtml = fs.readFileSync(privacyPath, 'utf8');
+  assert.ok(privacyHtml.includes('ar.brusan.moodtone'), 'privacy page must mention ar.brusan.moodtone');
+  assert.ok(privacyHtml.includes('info.brusan@gmail.com'), 'privacy page must mention info.brusan@gmail.com');
+  assert.doesNotMatch(privacyHtml, /<script(?![^>]*\bsrc=)[^>]*>/i);
+  assert.doesNotMatch(privacyHtml, /\son[a-z]+\s*=/i);
+
+  for (const excludedDir of ['mobile', 'store', '.github']) {
+    assert.equal(
+      fs.existsSync(path.join(distDir, excludedDir)),
+      false,
+      `dist/${excludedDir} must not exist`,
+    );
+  }
 });

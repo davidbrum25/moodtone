@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Moodtone</string>
+    <string name="widget_name">Moodtone Palette</string>
+    <string name="widget_desc">Active color palette with one-tap HEX copy</string>
+    <string name="widget_copied_prefix">Copied %1$s</string>
+    <string name="widget_fallback_name">Arena &amp; Silicio</string>
+    <string name="widget_fallback_mode">HARMONIES</string>
+</resources>

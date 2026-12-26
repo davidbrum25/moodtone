@@ -1,0 +1,56 @@
+name: moodtone
+description: "Moodtone · BRUSAN — Estudio de paletas de color para diseñadores bajo Arena & Silicio."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  camera: ^0.12.2
+  image_picker: ^1.2.4
+  image: ^4.14.0
+  share_plus: ^13.3.1
+  path_provider: ^2.1.7
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+  flutter_svg: ^2.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/branding/moodtone_isotipo.svg
+    - assets/branding/brusan_logo_blanco.svg
+    - assets/branding/sample_studio.png
+
+  fonts:
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/Outfit-Bold.ttf
+          weight: 600
+        - asset: assets/fonts/Outfit-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Outfit-Black.ttf
+          weight: 800
+        - asset: assets/fonts/Outfit-Black.ttf
+          weight: 900
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 700

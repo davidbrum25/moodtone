@@ -1,0 +1,1 @@
+Cámara en vivo, extracción con lupa, contraste WCAG+APCA, daltonismo Viénot y exportación .ase, CSS, Tailwind v4, SVG y W3C JSON. 100% gratis, offline y sin anuncios.

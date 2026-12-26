@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Column 1: Blanco Humo full monolith -->
+    <path
+        android:fillColor="#F4F1EA"
+        android:pathData="M31.9,33.2 h9.1 v41.6 h-9.1 Z" />
+    <!-- Column 2: Dorado Silíceo with tonal calibration notch -->
+    <path
+        android:fillColor="#D4A359"
+        android:pathData="M44.25,33.2 h9.1 v31.2 h-9.1 Z" />
+    <path
+        android:fillAlpha="0.42"
+        android:fillColor="#D4A359"
+        android:pathData="M44.25,67.65 h9.1 v7.15 h-9.1 Z" />
+    <!-- Column 3: Cobalto Industrial stepped monolith -->
+    <path
+        android:fillAlpha="0.62"
+        android:fillColor="#2589BD"
+        android:pathData="M56.6,33.2 h9.1 v22.1 h-9.1 Z" />
+    <path
+        android:fillColor="#2589BD"
+        android:pathData="M56.6,58.55 h9.1 v16.25 h-9.1 Z" />
+    <!-- Column 4: Gris Arena Oscura with calibration notch -->
+    <path
+        android:fillColor="#24201B"
+        android:pathData="M68.95,33.2 h7.15 v41.6 h-7.15 Z"
+        android:strokeColor="#2E2A24"
+        android:strokeWidth="0.65" />
+    <path
+        android:fillColor="#F4F1EA"
+        android:pathData="M68.95,44.9 h7.15 v18.2 h-7.15 Z" />
+</vector>
