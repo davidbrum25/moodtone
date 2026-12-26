@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Moodtone · Estudio de Paletas · BRUSAN</title>
+  <meta name="description" content="Moodtone de BRUSAN: generador de paletas de color para diseñadores con dirección de arte Arena &amp; Silicio, OKLCH, matriz WCAG, daltonismo e integración directa con Moodinfinite.">
+  <meta name="author" content="BRUSAN · Desarrollo Visual">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://brusan.ar/moodtone/">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/branding/moodtone_favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#121110" id="meta-theme-color">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Moodtone">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://brusan.ar/moodtone/">
+  <meta property="og:title" content="Moodtone · Estudio de Paletas · BRUSAN">
+  <meta property="og:description" content="Generador de paletas de color para diseñadores bajo Arena &amp; Silicio. OKLCH, WCAG 2.2, simulación de daltonismo y bridge directo con Moodinfinite.">
+  <meta property="og:image" content="https://brusan.ar/assets/og/moodtone.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="BRUSAN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Moodtone · Estudio de Paletas · BRUSAN">
+  <meta name="twitter:description" content="Generador de paletas para diseñadores bajo Arena &amp; Silicio, compatible con Moodinfinite.">
+  <meta name="twitter:image" content="https://brusan.ar/assets/og/moodtone.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#palette-stage">Saltar al escenario de color</a>
+
+  <!-- Row 1: Studio Topbar -->
+  <header class="site-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <a class="topbar-home-link" href="https://brusan.ar/#webapps" aria-label="Volver a BRUSAN Webapps">
+          <img src="./assets/branding/brusan_logo_blanco.svg" alt="BRUSAN" width="96" height="16">
+        </a>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="topbar-product">
+          <svg class="topbar-isotype" viewBox="0 0 40 40" width="20" height="20" fill="none" aria-hidden="true">
+            <rect x="3" y="4" width="7" height="32" fill="currentColor"/>
+            <rect x="12.5" y="4" width="7" height="24" fill="currentColor" opacity="0.82"/>
+            <rect x="12.5" y="30.5" width="7" height="5.5" fill="currentColor" opacity="0.38"/>
+            <rect x="22" y="4" width="7" height="17" fill="currentColor" opacity="0.62"/>
+            <rect x="22" y="23.5" width="7" height="12.5" fill="currentColor"/>
+            <rect x="31.5" y="4" width="5.5" height="32" fill="currentColor" opacity="0.28"/>
+            <rect x="31.5" y="13" width="5.5" height="14" fill="currentColor"/>
+          </svg>
+          <h1 class="topbar-wordmark">MOODTONE</h1>
+        </div>
+        <span class="topbar-sep topbar-sep--name" aria-hidden="true"></span>
+        <label class="visually-hidden" for="palette-name-input" data-i18n="paletteNameLabel">Nombre de la paleta</label>
+        <input
+          id="palette-name-input"
+          class="palette-name-input"
+          type="text"
+          maxlength="80"
+          value="Arena &amp; Silicio"
+          data-i18n-placeholder="paletteNamePlaceholder"
+          placeholder="Sin título"
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="glass-pill glass-pill--compact" id="library-open-btn">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+            <rect x="3" y="4" width="7" height="16"/>
+            <rect x="14" y="4" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="6"/>
+          </svg>
+          <span class="pill-label-desktop" data-i18n="library">Biblioteca</span>
+        </button>
+
+        <button type="button" class="circle-icon-btn" id="shortcuts-open-btn" aria-label="Atajos de teclado" title="Atajos (?)">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.5 9.2a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.6"/>
+            <path d="M12 17.2h.01"/>
+          </svg>
+        </button>
+
+        <button type="button" class="circle-icon-btn lang-btn" id="lang-toggle-btn" aria-label="Cambiar idioma / Switch language">
+          <span id="lang-toggle-label">EN</span>
+        </button>
+
+        <button type="button" class="glass-pill glass-pill--compact glass-pill--install" id="install-app-btn" hidden>
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <path d="m7 10 5 5 5-5"/>
+            <path d="M4 19h16"/>
+          </svg>
+          <span class="pill-label-desktop" data-i18n="install">Instalar</span>
+        </button>
+
+        <div class="mi-split-wrap">
+          <button
+            type="button"
+            class="glass-pill glass-pill--accent"
+            id="mi-popover-trigger"
+            popovertarget="mi-bridge-popover"
+          >
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M7 17 17 7"/>
+              <path d="M9 7h8v8"/>
+            </svg>
+            <span data-i18n="moodinfiniteBtn">Moodinfinite</span>
+            <svg class="ui-icon ui-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+
+          <div id="mi-bridge-popover" class="bridge-popover" popover="auto">
+            <div class="bridge-popover-head">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>BRIDGE · MOODINFINITE</span>
+            </div>
+            <button type="button" class="bridge-action-item" id="mi-copy-node-btn">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="12"/>
+                <path d="M16 8V4H4v12h4"/>
+              </svg>
+              <span class="bridge-action-copy">
+                <strong data-i18n="miMenuCopyNode">Copiar para pegar en canvas</strong>
+                <small data-i18n="miMenuCopyNodeDesc">Nodo Moodtone interactivo (Ctrl+V)</small>
+              </span>
+              <kbd>M</kbd>
+            </button>
+            <button type="button" class="bridge-action-item" id="mi-copy-boxes-btn">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7"/>
+                <rect x="14" y="3" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/>
+              </svg>
+              <span class="bridge-action-copy">
+                <strong data-i18n="miMenuCopyBoxes">Copiar como tarjetas de color</strong>
+                <small data-i18n="miMenuCopyBoxesDesc">Cajas sueltas 80×80 px en el lienzo</small>
+              </span>
+            </button>
+            <button type="button" class="bridge-action-item" id="mi-send-live-btn">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+                <path d="M14 3h7v7"/>
+                <path d="M10 14 21 3"/>
+                <path d="M21 14v7H3V3h7"/>
+              </svg>
+              <span class="bridge-action-copy">
+                <strong data-i18n="miMenuSendLive">Abrir / enviar a Moodinfinite</strong>
+                <small data-i18n="miMenuSendLiveDesc">Envío directo a tu pestaña o nueva sesión</small>
+              </span>
+            </button>
+            <button type="button" class="bridge-action-item" id="mi-download-json-btn">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+                <path d="M12 3v12"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M4 19h16"/>
+              </svg>
+              <span class="bridge-action-copy">
+                <strong data-i18n="miMenuDownloadJson">Descargar .moodtone.json</strong>
+                <small data-i18n="miMenuDownloadJsonDesc">Arrastrable directo sobre el canvas</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Row 2: Precision Command Strip -->
+  <section class="command-bar" aria-label="Controles de paleta">
+    <div class="command-bar-inner">
+      <div class="command-group command-group--base">
+        <div class="base-color-control">
+          <label class="visually-hidden" for="base-color-picker" data-i18n="baseColorLabel">Color base</label>
+          <input type="color" id="base-color-picker" class="base-color-swatch" value="#D4A359">
+          <label class="visually-hidden" for="base-hex-input" data-i18n="baseHexLabel">Código HEX base</label>
+          <input type="text" id="base-hex-input" class="base-hex-input" value="#D4A359" maxlength="7" spellcheck="false" autocomplete="off">
+          <button type="button" class="cmd-icon-btn" id="eyedropper-btn" hidden aria-label="Tomar color de pantalla" title="Tomar color de pantalla">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+              <path d="m2 22 1-1h3l9-9"/>
+              <path d="M3 21v-3l9-9"/>
+              <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="select-field">
+          <label class="select-eyebrow" for="mode-select" data-i18n="modeLabel">Armonía</label>
+          <select id="mode-select" name="mode" class="brand-select"></select>
+        </div>
+      </div>
+
+      <div class="command-group command-group--actions">
+        <button type="button" class="glass-pill glass-pill--generate" id="generate-btn">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+            <path d="M16 3h5v5"/>
+            <path d="M4 20 21 3"/>
+            <path d="M21 16v5h-5"/>
+            <path d="m15 15 6 6"/>
+            <path d="M4 4l5 5"/>
+          </svg>
+          <span data-i18n="generateBtn">Generar</span>
+        </button>
+
+        <div class="cmd-btn-group" role="group" aria-label="Edición">
+          <button type="button" class="cmd-icon-btn" id="undo-btn" disabled aria-label="Deshacer" title="Deshacer (Ctrl+Z)">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+              <path d="M9 14 4 9l5-5"/>
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v.5"/>
+            </svg>
+          </button>
+          <button type="button" class="cmd-icon-btn" id="redo-btn" disabled aria-label="Rehacer" title="Rehacer (Ctrl+Y)">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+              <path d="m15 14 5-5-5-5"/>
+              <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v.5"/>
+            </svg>
+          </button>
+          <span class="cmd-divider" aria-hidden="true"></span>
+          <button type="button" class="cmd-icon-btn" id="add-swatch-btn" aria-label="Agregar color" title="Agregar color">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+          <button type="button" class="cmd-icon-btn" id="reverse-btn" aria-label="Invertir orden" title="Invertir orden">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+              <path d="m7 16-4-4 4-4"/>
+              <path d="m17 8 4 4-4 4"/>
+              <path d="M3 12h18"/>
+            </svg>
+          </button>
+          <button type="button" class="cmd-icon-btn" id="lock-all-btn" aria-label="Bloquear o desbloquear todos" title="Bloquear / desbloquear todos">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="10"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="select-field select-field--compact">
+          <label class="select-eyebrow" for="format-select" data-i18n="readoutLabel">Formato</label>
+          <select id="format-select" name="format" class="brand-select">
+            <option value="oklch">OKLCH</option>
+            <option value="hsl">HSL</option>
+            <option value="rgb">RGB</option>
+            <option value="cmyk">CMYK</option>
+            <option value="hex">HEX</option>
+          </select>
+        </div>
+
+        <button type="button" class="glass-pill glass-pill--compact" id="export-open-btn">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <path d="m7 10 5 5 5-5"/>
+            <path d="M4 19h16"/>
+          </svg>
+          <span data-i18n="exportBtn">Exportar</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Chromatic Stage (Full-Bleed Hero) -->
+  <main id="main-content">
+    <section
+      id="palette-stage"
+      class="palette-stage"
+      aria-label="Escenario interactivo de paleta"
+      tabindex="-1"
+    ></section>
+
+    <!-- Designer Workbench -->
+    <section class="workbench" aria-label="Laboratorio de análisis y exportación">
+      <div class="workbench-tabs-bar">
+        <div class="container workbench-tabs-inner" role="tablist" aria-label="Herramientas de diseño">
+          <button type="button" class="wb-tab is-active" role="tab" id="tab-contrast" aria-selected="true" aria-controls="panel-contrast" data-tab="contrast" data-i18n="tabContrast">01 · contraste</button>
+          <button type="button" class="wb-tab" role="tab" id="tab-preview" aria-selected="false" aria-controls="panel-preview" data-tab="preview" data-i18n="tabPreview">02 · vista real</button>
+          <button type="button" class="wb-tab" role="tab" id="tab-cvd" aria-selected="false" aria-controls="panel-cvd" data-tab="cvd" data-i18n="tabCvd">03 · daltonismo</button>
+          <button type="button" class="wb-tab" role="tab" id="tab-extract" aria-selected="false" aria-controls="panel-extract" data-tab="extract" data-i18n="tabExtract">04 · imagen</button>
+          <button type="button" class="wb-tab" role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" data-tab="code" data-i18n="tabCode">05 · código</button>
+        </div>
+      </div>
+
+      <div class="container workbench-panels">
+        <!-- 01 · WCAG Contrast Matrix -->
+        <div id="panel-contrast" class="wb-panel" role="tabpanel" aria-labelledby="tab-contrast">
+          <div class="wb-section-head">
+            <div>
+              <p class="section-eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span data-i18n="contrastEyebrow">ACCESIBILIDAD WCAG 2.2</span>
+              </p>
+              <h2 class="section-title" id="contrast-heading" data-i18n-html="contrastHeading">contraste <strong>accesible</strong></h2>
+            </div>
+            <div class="wb-head-side">
+              <p class="section-lead" data-i18n="contrastLead">Revisá cada combinación texto/fondo de tu paleta contra #121110, #F4F1EA y entre todos los colores. Tocá una celda para verla en vivo.</p>
+              <div class="filter-pills" role="group" aria-label="Filtrar combinaciones WCAG">
+                <button type="button" class="filter-chip is-active" data-contrast-filter="all" aria-pressed="true" data-i18n="contrastFilterAll">Todas</button>
+                <button type="button" class="filter-chip" data-contrast-filter="pass" aria-pressed="false" data-i18n="contrastFilterPass">Solo AA / AAA</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="contrast-layout">
+            <div class="contrast-grid-wrap">
+              <div id="contrast-matrix-container"></div>
+              <p id="contrast-empty-msg" class="contrast-empty-msg" hidden data-i18n="emptyContrastPass">Ningún par alcanza AA (4.5:1) en esta paleta. Probá ajustar luminosidad.</p>
+            </div>
+
+            <aside class="specimen-card" id="contrast-specimen" aria-label="Vista previa tipográfica">
+              <p class="specimen-eyebrow" id="specimen-pair-meta">#F4F1EA / #121110 · 16.4:1 · AAA</p>
+              <h3 class="specimen-title" data-i18n="contrastSpecimenTitle">Precisión en cada contraste.</h3>
+              <p class="specimen-body" data-i18n="contrastSpecimenBody">Así se lee un párrafo de interfaz, una etiqueta técnica y una acción primaria usando el par seleccionado.</p>
+              <div class="specimen-footer">
+                <span class="specimen-btn" data-i18n="contrastSpecimenBtn">Acción principal</span>
+                <span class="specimen-chip" id="specimen-tier-chip">AAA</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- 02 · Real Editorial & UI Preview -->
+        <div id="panel-preview" class="wb-panel" role="tabpanel" aria-labelledby="tab-preview" hidden>
+          <div class="wb-section-head">
+            <div>
+              <p class="section-eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span data-i18n="previewEyebrow">APLICACIÓN REAL</span>
+              </p>
+              <h2 class="section-title" data-i18n-html="previewHeading">simulación <strong>editorial</strong></h2>
+            </div>
+            <div class="wb-head-side">
+              <p class="section-lead" data-i18n="previewLead">Probá cómo rinde la paleta en un póster editorial, componentes de interfaz y un gradiente perceptual OKLab.</p>
+              <div class="filter-pills">
+                <button type="button" class="filter-chip" id="preview-auto-btn" data-i18n="previewAutoRoles">Auto-asignar roles</button>
+                <button type="button" class="filter-chip" id="preview-rotate-btn" data-i18n="previewRotateRoles">Rotar roles</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="role-strip" id="preview-role-strip"></div>
+
+          <div class="preview-grid">
+            <article class="preview-poster" id="preview-poster">
+              <div class="preview-poster-top">
+                <span class="preview-poster-kicker" data-i18n="posterKicker">SISTEMA VISUAL · 2026</span>
+                <span class="preview-poster-badge" id="preview-poster-num">01</span>
+              </div>
+              <div class="preview-poster-bars" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <h3 class="preview-poster-title" data-i18n="posterTitle">Forma, luz y proporción.</h3>
+              <p class="preview-poster-meta" data-i18n="posterMeta">MUESTRA EDITORIAL · 0PX</p>
+            </article>
+
+            <article class="preview-ui-card" id="preview-ui-card">
+              <div class="preview-ui-header">
+                <span class="preview-ui-eyebrow" data-i18n="uiEyebrow">INTERFAZ DE PRODUCTO</span>
+                <span class="preview-ui-dot" aria-hidden="true"></span>
+              </div>
+              <h3 class="preview-ui-title" data-i18n="uiTitle">Panel de control</h3>
+              <p class="preview-ui-body" data-i18n="uiBody">Contraste calibrado para lectura prolongada y jerarquía clara.</p>
+              <div class="preview-ui-input" data-i18n="uiInputPlaceholder">buscar token…</div>
+              <div class="preview-ui-actions">
+                <span class="preview-ui-btn preview-ui-btn--primary" data-i18n="uiPrimaryCta">Guardar paleta</span>
+                <span class="preview-ui-btn preview-ui-btn--secondary" data-i18n="uiSecondaryCta">Vista previa</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="ribbon-block">
+            <span class="ribbon-label" data-i18n="ribbonLabel">GRADIENTE PERCEPTUAL OKLAB</span>
+            <div class="oklab-ribbon" id="oklab-ribbon" role="img" aria-label="Gradiente perceptual OKLab de la paleta actual"></div>
+          </div>
+        </div>
+
+        <!-- 03 · Color Vision Deficiency Simulator -->
+        <div id="panel-cvd" class="wb-panel" role="tabpanel" aria-labelledby="tab-cvd" hidden>
+          <div class="wb-section-head">
+            <div>
+              <p class="section-eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span data-i18n="cvdEyebrow">PERCEPCIÓN DEL COLOR</span>
+              </p>
+              <h2 class="section-title" data-i18n-html="cvdHeading">simulación <strong>daltonismo</strong></h2>
+            </div>
+            <div class="wb-head-side">
+              <p class="section-lead" data-i18n="cvdLead">Compará la paleta original con la visión simulada mediante matrices Viénot para detectar pares difíciles de distinguir.</p>
+              <div class="filter-pills" id="cvd-mode-pills" role="group" aria-label="Tipo de simulación de visión">
+                <button type="button" class="filter-chip is-active" data-cvd="deuteranopia" aria-pressed="true" data-i18n="cvdDeuteranopia">Deuteranopía</button>
+                <button type="button" class="filter-chip" data-cvd="protanopia" aria-pressed="false" data-i18n="cvdProtanopia">Protanopía</button>
+                <button type="button" class="filter-chip" data-cvd="tritanopia" aria-pressed="false" data-i18n="cvdTritanopia">Tritanopía</button>
+                <button type="button" class="filter-chip" data-cvd="achromatopsia" aria-pressed="false" data-i18n="cvdAchromatopsia">Acromatopsia</button>
+                <button type="button" class="filter-chip" data-cvd="normal" aria-pressed="false" data-i18n="cvdNormal">Normal</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cvd-compare">
+            <div class="cvd-row">
+              <span class="cvd-row-label" data-i18n="cvdOriginalLabel">Original</span>
+              <div class="cvd-strip" id="cvd-strip-original"></div>
+            </div>
+            <div class="cvd-row">
+              <span class="cvd-row-label" id="cvd-sim-label" data-i18n="cvdSimulatedLabel">Simulada</span>
+              <div class="cvd-strip" id="cvd-strip-simulated"></div>
+            </div>
+          </div>
+          <p class="cvd-status" id="cvd-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- 04 · Interactive Image Extractor -->
+        <div id="panel-extract" class="wb-panel" role="tabpanel" aria-labelledby="tab-extract" hidden>
+          <div class="wb-section-head">
+            <div>
+              <p class="section-eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span data-i18n="extractEyebrow">EXTRACCIÓN DE IMAGEN</span>
+              </p>
+              <h2 class="section-title" data-i18n-html="extractHeading">extracción de <strong>imagen</strong></h2>
+            </div>
+            <p class="section-lead" data-i18n="extractLead">Arrastrá, elegí o pegá una foto (Ctrl+V). Mové los pins sobre la imagen para afinar cada muestra al píxel.</p>
+          </div>
+
+          <div class="extractor-controls">
+            <div class="filter-pills" role="group" aria-label="Algoritmo de extracción">
+              <button type="button" class="filter-chip is-active" data-extract-mode="vibrant" aria-pressed="true" data-i18n="extractModeVibrant">Equilibrada</button>
+              <button type="button" class="filter-chip" data-extract-mode="canonical" aria-pressed="false" data-i18n="extractModeCanonical">Moodinfinite clásica</button>
+            </div>
+            <div class="select-field select-field--compact">
+              <label class="select-eyebrow" for="extract-count-select" data-i18n="extractCountLabel">Colores</label>
+              <select id="extract-count-select" class="brand-select">
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5" selected>5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+              </select>
+            </div>
+            <button type="button" class="glass-pill glass-pill--compact" id="extract-change-btn" hidden data-i18n="extractChangeBtn">Otra imagen</button>
+            <button type="button" class="glass-pill glass-pill--accent" id="extract-apply-btn" hidden data-i18n="extractApplyBtn">Aplicar al escenario</button>
+          </div>
+
+          <input type="file" id="extract-file-input" accept="image/*" hidden>
+
+          <button type="button" class="extractor-dropzone" id="extract-dropzone">
+            <svg class="ui-icon ui-icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16"/>
+              <circle cx="8.5" cy="9.5" r="1.5"/>
+              <path d="m21 16-5-5-8 8"/>
+            </svg>
+            <strong data-i18n="extractDropTitle">Soltá una imagen acá o hacé clic para elegir</strong>
+            <span data-i18n="extractDropSub">100% en tu navegador · PNG, JPG, WebP · también podés pegar con Ctrl+V</span>
+          </button>
+
+          <div class="extractor-workspace" id="extract-workspace" hidden>
+            <div class="extractor-canvas-wrap">
+              <canvas id="extract-canvas"></canvas>
+              <div id="extract-pins-layer" class="extractor-pins-layer"></div>
+            </div>
+            <p class="extractor-hint" data-i18n="extractPinHint">Arrastrá los pins o usá flechas del teclado para mover una muestra.</p>
+            <div id="extract-preview-row" class="extractor-preview-row"></div>
+          </div>
+        </div>
+
+        <!-- 05 · Code & Tokens -->
+        <div id="panel-code" class="wb-panel" role="tabpanel" aria-labelledby="tab-code" hidden>
+          <div class="wb-section-head">
+            <div>
+              <p class="section-eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span data-i18n="codeEyebrow">TOKENS Y EXPORTACIÓN</span>
+              </p>
+              <h2 class="section-title" data-i18n-html="codeHeading">código y <strong>tokens</strong></h2>
+            </div>
+            <p class="section-lead" data-i18n="codeLead">Copiá o descargá la paleta lista para CSS, Tailwind v4, W3C Design Tokens, SCSS o Moodinfinite.</p>
+          </div>
+
+          <div class="code-toolbar">
+            <div class="filter-pills" role="group" aria-label="Formato de código">
+              <button type="button" class="filter-chip is-active" data-code-lang="css" aria-pressed="true">CSS :root</button>
+              <button type="button" class="filter-chip" data-code-lang="tailwind" aria-pressed="false">Tailwind v4</button>
+              <button type="button" class="filter-chip" data-code-lang="w3c" aria-pressed="false">W3C JSON</button>
+              <button type="button" class="filter-chip" data-code-lang="scss" aria-pressed="false">SCSS</button>
+              <button type="button" class="filter-chip" data-code-lang="moodinfinite" aria-pressed="false">Moodinfinite JSON</button>
+            </div>
+            <div class="code-actions">
+              <button type="button" class="glass-pill glass-pill--compact" id="code-download-btn" data-i18n="downloadFileBtn">Descargar archivo</button>
+              <button type="button" class="glass-pill glass-pill--accent" id="code-copy-btn" data-i18n="copyCodeBtn">Copiar código</button>
+            </div>
+          </div>
+          <pre class="code-surface"><code id="code-output"></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="https://brusan.ar/" aria-label="BRUSAN">
+          <img src="./assets/branding/brusan_logo_blanco.svg" alt="BRUSAN" width="90" height="15">
+        </a>
+        <span class="footer-tagline" data-i18n="footerBrandTag">- desarrollo visual</span>
+      </div>
+      <div class="footer-links">
+        <span data-i18n="footerNote">Moodtone · Estudio de Paletas · Compatible con Moodinfinite</span>
+        <span aria-hidden="true">·</span>
+        <a href="https://brusan.ar/marca" target="_blank" rel="noopener" data-i18n="footerSpec">Identidad Arena &amp; Silicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Swatch Fine-Tune Inspector Drawer Dialog -->
+  <dialog id="tune-dialog" class="studio-dialog studio-dialog--drawer" closedby="any" aria-labelledby="tune-dialog-title">
+    <div class="dialog-frame">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="tune-dialog-title" data-i18n="tuneTitle">Ajustar tono</h2>
+        <button type="button" class="circle-icon-btn" data-dialog-close="tune-dialog" aria-label="Cerrar">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="tune-swatch-banner" id="tune-swatch-banner">
+        <strong id="tune-swatch-hex-badge">#D4A359</strong>
+        <span id="tune-swatch-oklch-badge">OKLCH 75% 0.109 76°</span>
+      </div>
+
+      <div class="tune-hex-row">
+        <label class="field-eyebrow" for="tune-hex-input" data-i18n="tuneHex">HEX</label>
+        <input id="tune-hex-input" class="text-field" type="text" maxlength="7" spellcheck="false" autocomplete="off">
+      </div>
+
+      <div class="tune-sliders">
+        <div class="slider-row">
+          <label for="tune-oklch-l"><span data-i18n="tuneOklchL">OKLCH Lightness</span> <output id="out-oklch-l">75%</output></label>
+          <input id="tune-oklch-l" type="range" min="0" max="100" step="1">
+        </div>
+        <div class="slider-row">
+          <label for="tune-oklch-c"><span data-i18n="tuneOklchC">OKLCH Chroma</span> <output id="out-oklch-c">0.109</output></label>
+          <input id="tune-oklch-c" type="range" min="0" max="0.37" step="0.002">
+        </div>
+        <div class="slider-row">
+          <label for="tune-hsl-h"><span data-i18n="tuneHue">Matiz (H)</span> <output id="out-hsl-h">36°</output></label>
+          <input id="tune-hsl-h" type="range" min="0" max="360" step="1">
+        </div>
+        <div class="slider-row">
+          <label for="tune-hsl-s"><span data-i18n="tuneSat">Saturación (S)</span> <output id="out-hsl-s">59%</output></label>
+          <input id="tune-hsl-s" type="range" min="0" max="100" step="1">
+        </div>
+        <div class="slider-row">
+          <label for="tune-hsl-l"><span data-i18n="tuneLight">Luminosidad (L)</span> <output id="out-hsl-l">59%</output></label>
+          <input id="tune-hsl-l" type="range" min="0" max="100" step="1">
+        </div>
+      </div>
+
+      <div class="tune-ramp-block">
+        <span class="field-eyebrow" data-i18n="tuneRamp">ESCALA TONAL PERCEPTUAL</span>
+        <div class="tune-ramp-strip" id="tune-ramp-strip"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Export Studio Modal Dialog -->
+  <dialog id="export-dialog" class="studio-dialog" closedby="any" aria-labelledby="export-dialog-title">
+    <div class="dialog-frame">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="export-dialog-title" data-i18n-html="exportTitle">exportar <strong>paleta</strong></h2>
+        <button type="button" class="circle-icon-btn" data-dialog-close="export-dialog" aria-label="Cerrar">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p class="dialog-desc" data-i18n="exportDesc">Todos los archivos se generan localmente en tu dispositivo sin subir datos.</p>
+
+      <div class="export-list">
+        <button type="button" class="export-item" data-export="png-specimen">
+          <span class="export-item-copy"><strong data-i18n="exportPngSpecimen">Lámina Editorial PNG (1920×1080)</strong><small data-i18n="exportPngSpecimenSub">Con HEX, RGB, HSL, OKLCH, CMYK y ratios WCAG</small></span>
+          <span class="export-ext">PNG</span>
+        </button>
+        <button type="button" class="export-item" data-export="png-strip">
+          <span class="export-item-copy"><strong data-i18n="exportPngStrip">Tira Simple PNG (1920×1080)</strong><small data-i18n="exportPngStripSub">Compatible con la exportación clásica de Moodinfinite</small></span>
+          <span class="export-ext">PNG</span>
+        </button>
+        <button type="button" class="export-item" data-export="svg">
+          <span class="export-item-copy"><strong data-i18n="exportSvg">Tarjeta Vectorial SVG</strong><small data-i18n="exportSvgSub">Ideal para Figma, Illustrator o Inkscape</small></span>
+          <span class="export-ext">SVG</span>
+        </button>
+        <button type="button" class="export-item" data-export="ase">
+          <span class="export-item-copy"><strong data-i18n="exportAse">Adobe Swatch Exchange (.ase)</strong><small data-i18n="exportAseSub">Illustrator, Photoshop, InDesign y Krita</small></span>
+          <span class="export-ext">ASE</span>
+        </button>
+        <button type="button" class="export-item" data-export="tailwind">
+          <span class="export-item-copy"><strong data-i18n="exportTailwind">Tailwind CSS v4 (.css)</strong><small data-i18n="exportTailwindSub">Bloque @theme listo para pegar</small></span>
+          <span class="export-ext">CSS</span>
+        </button>
+        <button type="button" class="export-item" data-export="w3c">
+          <span class="export-item-copy"><strong data-i18n="exportW3c">W3C Design Tokens (.json)</strong><small data-i18n="exportW3cSub">Estándar interoperable con metadatos OKLCH</small></span>
+          <span class="export-ext">JSON</span>
+        </button>
+        <button type="button" class="export-item" data-export="moodtone">
+          <span class="export-item-copy"><strong data-i18n="exportMoodtone">Moodtone / Moodinfinite (.moodtone.json)</strong><small data-i18n="exportMoodtoneSub">Arrastrá este archivo directo sobre el canvas</small></span>
+          <span class="export-ext">MI</span>
+        </button>
+      </div>
+
+      <div class="export-copy-bar">
+        <span class="field-eyebrow" data-i18n="exportCopyHeading">COPIADO RÁPIDO</span>
+        <div class="export-copy-actions">
+          <button type="button" class="glass-pill glass-pill--compact" data-export-copy="hex" data-i18n="exportCopyHex">Copiar lista HEX</button>
+          <button type="button" class="glass-pill glass-pill--compact" data-export-copy="css" data-i18n="exportCopyCss">Copiar CSS :root</button>
+          <button type="button" class="glass-pill glass-pill--accent" data-export-copy="mi-node" data-i18n="exportCopyMi">Copiar para Moodinfinite</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Library & Curated Presets Modal Dialog -->
+  <dialog id="library-dialog" class="studio-dialog studio-dialog--wide" closedby="any" aria-labelledby="library-dialog-title">
+    <div class="dialog-frame">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="library-dialog-title" data-i18n-html="libraryTitle">biblioteca y <strong>presets</strong></h2>
+        <button type="button" class="circle-icon-btn" data-dialog-close="library-dialog" aria-label="Cerrar">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form class="library-save-form" id="library-save-form">
+        <input
+          type="text"
+          id="library-save-input"
+          class="text-field"
+          maxlength="80"
+          data-i18n-placeholder="librarySavePlaceholder"
+          placeholder="Nombre para guardar…"
+        >
+        <button type="submit" class="glass-pill glass-pill--accent" data-i18n="librarySaveBtn">Guardar actual</button>
+      </form>
+
+      <div class="library-scroll">
+        <div class="library-group">
+          <h3 class="field-eyebrow" data-i18n="librarySavedHeading">TUS PALETAS GUARDADAS</h3>
+          <div id="library-saved-list" class="palette-cards-grid"></div>
+        </div>
+
+        <div class="library-group">
+          <h3 class="field-eyebrow" data-i18n="libraryPresetsHeading">PRESETS CURADOS · ARENA &amp; SILICIO</h3>
+          <div id="library-presets-list" class="palette-cards-grid"></div>
+        </div>
+
+        <div class="library-group">
+          <h3 class="field-eyebrow" data-i18n="libraryImportHeading">IMPORTAR PALETA</h3>
+          <div class="library-import-row">
+            <textarea
+              id="library-import-text"
+              class="text-field text-field--area"
+              rows="3"
+              data-i18n-placeholder="libraryImportPlaceholder"
+              placeholder="Pegá una lista HEX (#121110, #D4A359…), CSS, W3C JSON o JSON de Moodinfinite…"
+            ></textarea>
+            <button type="button" class="glass-pill glass-pill--compact" id="library-import-btn" data-i18n="libraryImportBtn">Importar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Keyboard Shortcuts Modal Dialog -->
+  <dialog id="shortcuts-dialog" class="studio-dialog" closedby="any" aria-labelledby="shortcuts-dialog-title">
+    <div class="dialog-frame">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="shortcuts-dialog-title" data-i18n-html="shortcutsTitle">atajos de <strong>teclado</strong></h2>
+        <button type="button" class="circle-icon-btn" data-dialog-close="shortcuts-dialog" aria-label="Cerrar">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <dl class="shortcuts-list">
+        <div><dt><kbd>Espacio</kbd> / <kbd>R</kbd></dt><dd data-i18n="scGenerate">Generar nueva armonía</dd></div>
+        <div><dt><kbd>L</kbd></dt><dd data-i18n="scLock">Bloquear / desbloquear color bajo foco</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd data-i18n="scCopyNode">Copiar para pegar en Moodinfinite</dd></div>
+        <div><dt><kbd>C</kbd></dt><dd data-i18n="scCopyHex">Copiar todos los HEX</dd></div>
+        <div><dt><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></dt><dd data-i18n="scUndo">Deshacer / Rehacer</dd></div>
+        <div><dt><kbd>Shift+←</kbd> / <kbd>→</kbd></dt><dd data-i18n="scMove">Reordenar swatch enfocado</dd></div>
+        <div><dt><kbd>1</kbd> – <kbd>9</kbd></dt><dd data-i18n="scModes">Cambiar modo de armonía</dd></div>
+        <div><dt><kbd>Ctrl+V</kbd></dt><dd data-i18n="scPaste">Pegar HEX, JSON de Moodinfinite o imagen</dd></div>
+      </dl>
+    </div>
+  </dialog>
+
+  <!-- Non-blocking Toast Container -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Centralized Live Regions -->
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="sr-alert" class="visually-hidden" role="alert"></div>
+</body>
+</html>
