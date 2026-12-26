@@ -25,3 +25,9 @@
     native <methods>;
 }
 -keep class com.github.dart_lang.jni.** { *; }
+
+# Optional Play Core deferred-components classes referenced by Flutter embedding
+-dontwarn com.google.android.play.core.splitcompat.**
+-dontwarn com.google.android.play.core.splitinstall.**
+-dontwarn com.google.android.play.core.tasks.**
+
